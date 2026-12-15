@@ -2725,13 +2725,6 @@ body.dark #ctChatBody {
   font-family: "Hind Siliguri", sans-serif;
 }
 
-.po-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-  align-items: stretch;
-}
-
 .po-card {
   min-width: 0;
   overflow: hidden;
@@ -4899,6 +4892,23 @@ body.dark #ctChatBody {
     right: 15px;
     bottom: 15px;
   }
+}
+
+@media (min-width: 855px) {
+    .navbar {
+        position: fixed;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+    }
 }
 
 /* =====================================================
