@@ -4894,23 +4894,6 @@ body.dark #ctChatBody {
   }
 }
 
-@media (min-width: 855px) {
-    .navbar {
-        position: fixed;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: white;
-        flex-direction: column;
-        padding: 25px;
-        gap: 20px;
-        transform: translateY(-150%);
-        opacity: 0;
-        transition: var(--transition);
-        box-shadow: var(--shadow);
-    }
-}
-
 /* =====================================================
    REDUCED MOTION
 ===================================================== */
@@ -4939,3 +4922,479 @@ body.dark #ctChatBody {
 
 
 
+
+
+
+* ==========================================
+   CRAFT TECH BD - POPULAR PRODUCTS SYSTEM
+========================================== */
+
+.ctpp-section,
+.ctpp-section * {
+  box-sizing: border-box;
+}
+
+.ctpp-section {
+  --ctpp-primary: #6c4df6;
+  --ctpp-text: #25233a;
+  --ctpp-muted: #777;
+  --ctpp-border: #eeeaf8;
+}
+
+/* FILTER BUTTONS */
+
+.ctpp-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.ctpp-filter {
+  border: 1px solid var(--ctpp-border);
+  background: #fff;
+  color: #555;
+  border-radius: 30px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: .3s ease;
+  font: inherit;
+}
+
+.ctpp-filter:hover,
+.ctpp-filter.active {
+  background: var(--ctpp-primary);
+  border-color: var(--ctpp-primary);
+  color: #fff;
+}
+
+/* GRID */
+
+.ctpp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* CARD */
+
+.ctpp-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(40, 25, 90, .06);
+  animation: ctppCardIn .45s ease both;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.ctpp-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 13px 32px rgba(40, 25, 90, .12);
+}
+
+@keyframes ctppCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ctpp-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #f5f4f8;
+  aspect-ratio: 1 / 1;
+}
+
+.ctpp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.ctpp-card:hover .ctpp-image {
+  transform: scale(1.07);
+}
+
+.ctpp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  background: #ff626d;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ctpp-card-info {
+  padding: 17px;
+}
+
+.ctpp-category {
+  color: var(--ctpp-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.ctpp-name {
+  color: var(--ctpp-text);
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 50px;
+  margin-bottom: 12px;
+}
+
+.ctpp-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.ctpp-price {
+  color: var(--ctpp-primary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ctpp-old-price {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+.ctpp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.ctpp-action {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--ctpp-primary);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.ctpp-view {
+  background: #fff;
+  color: var(--ctpp-primary);
+}
+
+.ctpp-view:hover {
+  background: var(--ctpp-primary);
+  color: #fff;
+}
+
+.ctpp-buy {
+  background: var(--ctpp-primary);
+  color: #fff;
+}
+
+.ctpp-buy:hover {
+  background: #5034d4;
+  color: #fff;
+}
+
+.ctpp-buy.disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* SEE MORE / LESS */
+
+.ctpp-more-wrap {
+  text-align: center;
+  margin-top: 38px;
+}
+
+.ctpp-more-btn {
+  min-width: 170px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: var(--ctpp-primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.ctpp-more-btn:hover {
+  background: #5034d4;
+  transform: translateY(-3px);
+}
+
+.ctpp-more-btn span {
+  margin-left: 8px;
+}
+
+.ctpp-status {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 12px;
+}
+
+.ctpp-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+}
+
+/* MODAL */
+
+.ctpp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(12, 10, 25, .75);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+}
+
+.ctpp-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ctpp-modal-panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  transform: translateY(35px) scale(.95);
+  transition: .35s ease;
+}
+
+.ctpp-modal.is-open .ctpp-modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.ctpp-modal-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f1eff8;
+  color: #333;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.ctpp-modal-product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+  clear: both;
+}
+
+.ctpp-modal-product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.ctpp-modal-product h3 {
+  font-size: 25px;
+  margin: 10px 0;
+  color: #222;
+}
+
+.ctpp-modal-description {
+  color: #666;
+  line-height: 1.8;
+  margin: 15px 0;
+  white-space: pre-line;
+}
+
+.ctpp-modal-price {
+  color: var(--ctpp-primary);
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.ctpp-modal-buy {
+  display: inline-flex;
+  padding: 12px 25px;
+  border-radius: 9px;
+  background: var(--ctpp-primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* DARK MODE */
+
+body.dark .ctpp-card {
+  background: #101f2b;
+  border-color: #243847;
+}
+
+body.dark .ctpp-name {
+  color: #fff;
+}
+
+body.dark .ctpp-filter {
+  background: #101f2b;
+  color: #eee;
+  border-color: #334653;
+}
+
+body.dark .ctpp-filter.active {
+  background: var(--ctpp-primary);
+  color: white;
+}
+
+body.dark .ctpp-modal-panel {
+  background: #101f2b;
+  color: #fff;
+}
+
+body.dark .ctpp-modal-product h3 {
+  color: #fff;
+}
+
+body.dark .ctpp-modal-description {
+  color: #ccc;
+}
+
+body.dark .ctpp-modal-close {
+  background: #263b49;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .ctpp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ctpp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .ctpp-card-info {
+    padding: 13px;
+  }
+
+  .ctpp-name {
+    font-size: 15px;
+  }
+
+  .ctpp-price {
+    font-size: 17px;
+  }
+
+  .ctpp-modal-product {
+    grid-template-columns: 1fr;
+  }
+
+  .ctpp-modal-product img {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctpp-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ctpp-card-info {
+    padding: 10px;
+  }
+
+  .ctpp-name {
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .ctpp-price {
+    font-size: 15px;
+  }
+
+  .ctpp-old-price {
+    font-size: 11px;
+  }
+
+  .ctpp-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .ctpp-action {
+    min-height: 37px;
+    font-size: 12px;
+  }
+
+  .ctpp-filter-buttons {
+    gap: 7px;
+  }
+
+  .ctpp-filter {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .ctpp-modal-panel {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctpp-card,
+  .ctpp-modal,
+  .ctpp-modal-panel,
+  .ctpp-image,
+  .ctpp-action,
+  .ctpp-more-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

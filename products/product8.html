@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | Craft Tech BD</title>
+
+    <link rel="icon" type="image/png" href="../image/fabicon.jpg">
+
+    <!-- Homepage CSS -->
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ==========================
+           PRODUCT DETAILS PAGE
+        ========================== */
+
+        .pdp-page {
+            padding: 125px 0 70px;
+            min-height: 70vh;
+            background: var(--bg, #ffffff);
+        }
+
+        .pdp-breadcrumb {
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .pdp-breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .pdp-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .pdp-image-box {
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .pdp-image-box img {
+            width: 100%;
+            height: 430px;
+            object-fit: contain;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .pdp-image-box:hover img {
+            transform: scale(1.04);
+        }
+
+        .pdp-info {
+            padding: 10px 0;
+        }
+
+        .pdp-category {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .pdp-title {
+            font-size: 30px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: var(--text, #222);
+        }
+
+        .pdp-price-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .pdp-price {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .pdp-old-price {
+            font-size: 18px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .pdp-discount {
+            background: #ffe7e7;
+            color: #e53935;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .pdp-description {
+            color: var(--text, #555);
+            line-height: 1.9;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        .pdp-stock {
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .pdp-stock span {
+            color: #16a34a;
+            font-weight: 700;
+        }
+
+        .pdp-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .pdp-btn {
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .pdp-buy {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .pdp-cart {
+            background: #222;
+            color: #fff;
+        }
+
+        .pdp-btn:hover {
+            transform: translateY(-3px);
+            opacity: .9;
+        }
+
+        .pdp-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .pdp-feature {
+            padding: 15px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text, #333);
+        }
+
+        .pdp-feature i {
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .pdp-loading,
+        .pdp-error {
+            text-align: center;
+            padding: 60px 15px;
+            font-size: 17px;
+            color: var(--text, #444);
+        }
+
+        /* Dark Mode */
+
+        body.dark .pdp-page {
+            background: var(--bg, #181a1b);
+        }
+
+        body.dark .pdp-image-box {
+            background: #242629;
+        }
+
+        body.dark .pdp-feature {
+            border-color: #34373b;
+            background: #242629;
+        }
+
+        body.dark .pdp-cart {
+            background: #7455f7;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+
+            .pdp-page {
+                padding-top: 110px;
+            }
+
+            .pdp-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .pdp-image-box img {
+                height: 300px;
+            }
+
+            .pdp-title {
+                font-size: 24px;
+            }
+
+            .pdp-price {
+                font-size: 25px;
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            .pdp-image-box {
+                padding: 15px;
+            }
+
+            .pdp-image-box img {
+                height: 250px;
+            }
+
+            .pdp-actions {
+                flex-direction: column;
+            }
+
+            .pdp-btn {
+                width: 100%;
+            }
+
+            .pdp-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header" id="header">
+
+        <div class="container nav-container">
+
+            <a href="../index.html#home" class="logo">
+                <img src="../image/craft_logo.png" alt="Craft Tech BD">
+            </a>
+
+            <nav class="navbar" id="navbar">
+                <a href="../index.html#home">হোম পেইজ</a>
+                <a href="../index.html#categories">ক্যাটাগরি</a>
+                <a href="../index.html#products">প্রোডাক্ট</a>
+                <a href="../index.html#about">পরিচিতি</a>
+                <a href="../index.html#contact">যোগাযোগ</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button class="icon-btn" id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <button class="icon-btn" id="wishlistBtn">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+
+                <button class="icon-btn cart-btn" id="cartBtn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= SEARCH BOX ================= -->
+
+    <div class="search-overlay" id="searchOverlay">
+
+        <div class="search-box">
+
+            <button class="close-search" id="closeSearch">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2>আপনার প্রোডাক্ট খুজুন</h2>
+
+            <div class="search-input">
+                <input type="text" id="searchInput"
+                       placeholder="Search for products...">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PRODUCT DETAILS ================= -->
+
+    <main class="pdp-page">
+
+        <div class="container">
+
+            <div class="pdp-breadcrumb">
+                <a href="../index.html">Home</a>
+                <i class="fa-solid fa-angle-right"></i>
+                <span>Product Details</span>
+            </div>
+
+            <div id="pdpProduct">
+
+                <div class="pdp-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    প্রোডাক্ট লোড হচ্ছে...
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+        <div class="container footer-grid">
+
+            <div class="footer-column">
+
+                <a href="../index.html#home" class="logo">
+                    Craft<span>Tech BD</span>
+                </a>
+
+                <p>
+                    “আধুনিক, মানসম্মত ও সাশ্রয়ী মূল্যের
+                    পণ্যের জন্য আপনার বিশ্বস্ত ঠিকানা।”
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://www.facebook.com/crafttechbdshop">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/craft_tech_bd">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/@CraftTechBD">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#products">Products</a>
+                <a href="../index.html#categories">Categories</a>
+                <a href="../index.html#about">About Us</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Customer Service</h3>
+
+                <a href="#">FAQ</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Return Policy</a>
+                <a href="#">Privacy Policy</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    নরসিংদী, ঢাকা, বাংলাদেশ
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +8801609278822
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    crafttechbd@gmail.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2026 ShopNest. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- ================= PRODUCT SCRIPT ================= -->
+
+    <script>
+
+        // এই ফাইলটি product1.html
+        // product2.html হলে ID 2, product3.html হলে ID 3 করবে।
+
+        const productId = 8;
+
+        const productContainer = document.getElementById("pdpProduct");
+
+
+        async function loadProductDetails() {
+
+            try {
+
+                const response = await fetch("../product.json");
+
+                if (!response.ok) {
+                    throw new Error("Product JSON load failed");
+                }
+
+                const data = await response.json();
+
+                const product = data.products.find(
+                    item => String(item.id) === String(productId)
+                );
+
+                if (!product) {
+                    productContainer.innerHTML = `
+                        <div class="pdp-error">
+                            দুঃখিত! প্রোডাক্টটি পাওয়া যায়নি।
+                        </div>
+                    `;
+                    return;
+                }
+
+                const imagePath = "../" + product.image.replace(/^\.?\//, "");
+
+                productContainer.innerHTML = `
+
+                    <div class="pdp-layout">
+
+                        <div class="pdp-image-box">
+
+                            <img
+                                src="${imagePath}"
+                                alt="${product.name}"
+                            >
+
+                        </div>
+
+
+                        <div class="pdp-info">
+
+                            <span class="pdp-category">
+                                ${product.category}
+                            </span>
+
+                            <h1 class="pdp-title">
+                                ${product.name}
+                            </h1>
+
+                            <div class="pdp-price-area">
+
+                                <span class="pdp-price">
+                                    ৳${Number(product.price).toLocaleString("en-BD")}
+                                </span>
+
+                                ${
+                                    product.oldPrice
+                                    ? `<span class="pdp-old-price">
+                                        ৳${Number(product.oldPrice).toLocaleString("en-BD")}
+                                       </span>`
+                                    : ""
+                                }
+
+                                ${
+                                    product.discount
+                                    ? `<span class="pdp-discount">
+                                        ${product.discount}% OFF
+                                       </span>`
+                                    : ""
+                                }
+
+                            </div>
+
+
+                            <p class="pdp-description">
+                                ${product.shortDescription || "এই প্রোডাক্ট সম্পর্কে বিস্তারিত তথ্য শীঘ্রই যুক্ত করা হবে।"}
+                            </p>
+
+
+                            <div class="pdp-stock">
+                                স্টক:
+                                <span>
+                                    ${
+                                        Number(product.stock) > 0
+                                        ? "In Stock (" + product.stock + ")"
+                                        : "Out of Stock"
+                                    }
+                                </span>
+                            </div>
+
+
+                            <div class="pdp-actions">
+
+                                <button class="pdp-btn pdp-buy"
+                                    onclick="buyProduct()">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    Buy Now
+                                </button>
+
+                                <button class="pdp-btn pdp-cart"
+                                    onclick="addProductToCart()">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+
+                            <div class="pdp-features">
+
+                                <div class="pdp-feature">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                    <span>দ্রুত ডেলিভারি</span>
+                                </div>
+
+                                <div class="pdp-feature">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>নিরাপদ পেমেন্ট</span>
+                                </div>
+
+                                <div class="pdp-feature">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>সহজ রিটার্ন</span>
+                                </div>
+
+                                <div class="pdp-feature">
+                                    <i class="fa-solid fa-headset"></i>
+                                    <span>কাস্টমার সাপোর্ট</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            } catch (error) {
+
+                console.error("PRODUCT LOAD ERROR:", error);
+
+                productContainer.innerHTML = `
+                    <div class="pdp-error">
+                        প্রোডাক্ট লোড করা সম্ভব হয়নি।
+                        অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        function buyProduct() {
+            alert("অর্ডার সিস্টেম এখনো সংযুক্ত করা হয়নি।");
+        }
+
+
+        function addProductToCart() {
+            alert("Cart system এখনো সংযুক্ত করা হয়নি।");
+        }
+
+
+        loadProductDetails();
+
+
+        // Mobile menu
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navbar = document.getElementById("navbar");
+
+        if (menuBtn && navbar) {
+
+            menuBtn.addEventListener("click", () => {
+                navbar.classList.toggle("active");
+            });
+
+        }
+
+
+        // Dark mode
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        if (themeToggle) {
+
+            themeToggle.addEventListener("click", () => {
+
+                document.body.classList.toggle("dark");
+
+                const icon = themeToggle.querySelector("i");
+
+                if (icon) {
+                    icon.classList.toggle("fa-moon");
+                    icon.classList.toggle("fa-sun");
+                }
+
+            });
+
+        }
+
+
+        // Search overlay
+
+        const searchBtn = document.getElementById("searchBtn");
+        const searchOverlay = document.getElementById("searchOverlay");
+        const closeSearch = document.getElementById("closeSearch");
+
+        if (searchBtn && searchOverlay) {
+            searchBtn.addEventListener("click", () => {
+                searchOverlay.classList.add("active");
+            });
+        }
+
+        if (closeSearch && searchOverlay) {
+            closeSearch.addEventListener("click", () => {
+                searchOverlay.classList.remove("active");
+            });
+        }
+
+    </script>
+
+</body>
+</html>

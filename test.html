@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+/* ==========================================
+   CRAFT TECH BD - POPULAR PRODUCTS SYSTEM
+========================================== */
+
+.ctpp-section,
+.ctpp-section * {
+  box-sizing: border-box;
+}
+
+.ctpp-section {
+  --ctpp-primary: #6c4df6;
+  --ctpp-text: #25233a;
+  --ctpp-muted: #777;
+  --ctpp-border: #eeeaf8;
+}
+
+/* FILTER BUTTONS */
+
+.ctpp-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.ctpp-filter {
+  border: 1px solid var(--ctpp-border);
+  background: #fff;
+  color: #555;
+  border-radius: 30px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: .3s ease;
+  font: inherit;
+}
+
+.ctpp-filter:hover,
+.ctpp-filter.active {
+  background: var(--ctpp-primary);
+  border-color: var(--ctpp-primary);
+  color: #fff;
+}
+
+/* GRID */
+
+.ctpp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* CARD */
+
+.ctpp-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(40, 25, 90, .06);
+  animation: ctppCardIn .45s ease both;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.ctpp-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 13px 32px rgba(40, 25, 90, .12);
+}
+
+@keyframes ctppCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ctpp-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #f5f4f8;
+  aspect-ratio: 1 / 1;
+}
+
+.ctpp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.ctpp-card:hover .ctpp-image {
+  transform: scale(1.07);
+}
+
+.ctpp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  background: #ff626d;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ctpp-card-info {
+  padding: 17px;
+}
+
+.ctpp-category {
+  color: var(--ctpp-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.ctpp-name {
+  color: var(--ctpp-text);
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 50px;
+  margin-bottom: 12px;
+}
+
+.ctpp-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.ctpp-price {
+  color: var(--ctpp-primary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ctpp-old-price {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+.ctpp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.ctpp-action {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--ctpp-primary);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.ctpp-view {
+  background: #fff;
+  color: var(--ctpp-primary);
+}
+
+.ctpp-view:hover {
+  background: var(--ctpp-primary);
+  color: #fff;
+}
+
+.ctpp-buy {
+  background: var(--ctpp-primary);
+  color: #fff;
+}
+
+.ctpp-buy:hover {
+  background: #5034d4;
+  color: #fff;
+}
+
+.ctpp-buy.disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* SEE MORE / LESS */
+
+.ctpp-more-wrap {
+  text-align: center;
+  margin-top: 38px;
+}
+
+.ctpp-more-btn {
+  min-width: 170px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: var(--ctpp-primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.ctpp-more-btn:hover {
+  background: #5034d4;
+  transform: translateY(-3px);
+}
+
+.ctpp-more-btn span {
+  margin-left: 8px;
+}
+
+.ctpp-status {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 12px;
+}
+
+.ctpp-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+}
+
+/* MODAL */
+
+.ctpp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(12, 10, 25, .75);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+}
+
+.ctpp-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ctpp-modal-panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  transform: translateY(35px) scale(.95);
+  transition: .35s ease;
+}
+
+.ctpp-modal.is-open .ctpp-modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.ctpp-modal-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f1eff8;
+  color: #333;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.ctpp-modal-product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+  clear: both;
+}
+
+.ctpp-modal-product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.ctpp-modal-product h3 {
+  font-size: 25px;
+  margin: 10px 0;
+  color: #222;
+}
+
+.ctpp-modal-description {
+  color: #666;
+  line-height: 1.8;
+  margin: 15px 0;
+  white-space: pre-line;
+}
+
+.ctpp-modal-price {
+  color: var(--ctpp-primary);
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.ctpp-modal-buy {
+  display: inline-flex;
+  padding: 12px 25px;
+  border-radius: 9px;
+  background: var(--ctpp-primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* DARK MODE */
+
+body.dark .ctpp-card {
+  background: #101f2b;
+  border-color: #243847;
+}
+
+body.dark .ctpp-name {
+  color: #fff;
+}
+
+body.dark .ctpp-filter {
+  background: #101f2b;
+  color: #eee;
+  border-color: #334653;
+}
+
+body.dark .ctpp-filter.active {
+  background: var(--ctpp-primary);
+  color: white;
+}
+
+body.dark .ctpp-modal-panel {
+  background: #101f2b;
+  color: #fff;
+}
+
+body.dark .ctpp-modal-product h3 {
+  color: #fff;
+}
+
+body.dark .ctpp-modal-description {
+  color: #ccc;
+}
+
+body.dark .ctpp-modal-close {
+  background: #263b49;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .ctpp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ctpp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .ctpp-card-info {
+    padding: 13px;
+  }
+
+  .ctpp-name {
+    font-size: 15px;
+  }
+
+  .ctpp-price {
+    font-size: 17px;
+  }
+
+  .ctpp-modal-product {
+    grid-template-columns: 1fr;
+  }
+
+  .ctpp-modal-product img {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctpp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ctpp-card-info {
+    padding: 10px;
+  }
+
+  .ctpp-name {
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .ctpp-price {
+    font-size: 15px;
+  }
+
+  .ctpp-old-price {
+    font-size: 11px;
+  }
+
+  .ctpp-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .ctpp-action {
+    min-height: 37px;
+    font-size: 12px;
+  }
+
+  .ctpp-filter-buttons {
+    gap: 7px;
+  }
+
+  .ctpp-filter {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .ctpp-modal-panel {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctpp-card,
+  .ctpp-modal,
+  .ctpp-modal-panel,
+  .ctpp-image,
+  .ctpp-action,
+  .ctpp-more-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+    </style>
+</head>
+<body>
+    
+<!-- =============== POPULAR PRODUCTS =============== -->
+<section class="products section ctpp-section" id="products">
+  <div class="container">
+
+    <div class="products-top">
+      <div class="section-heading left">
+        <span>আমাদের পণ্য দেখুন</span>
+        <h2>জনপ্রিয় পণ্যসমূহ</h2>
+      </div>
+
+      <div class="product-controls">
+        <select id="ctppSortSelect" aria-label="Sort products">
+          <option value="default">Sort By</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="name">Name: A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ctpp-filter-buttons">
+      <button class="ctpp-filter active" data-filter="all">সব</button>
+      <button class="ctpp-filter" data-filter="electronics">ইলেকট্রোনিক্স</button>
+      <button class="ctpp-filter" data-filter="fashion">ফ্যাশন</button>
+      <button class="ctpp-filter" data-filter="shoes">জুতা</button>
+      <button class="ctpp-filter" data-filter="accessories">এক্সেসরিজ</button>
+    </div>
+
+    <div id="ctppProductGrid" class="ctpp-grid">
+      <p class="ctpp-message">পণ্য লোড হচ্ছে...</p>
+    </div>
+
+    <div class="ctpp-more-wrap">
+      <button id="ctppMoreBtn" class="ctpp-more-btn" hidden>
+        See More <span>↓</span>
+      </button>
+    </div>
+
+    <p id="ctppStatus" class="ctpp-status" aria-live="polite"></p>
+
+  </div>
+
+  <!-- Product View Modal -->
+  <div class="ctpp-modal" id="ctppModal"
+       aria-hidden="true" role="dialog"
+       aria-modal="true" aria-label="Product details">
+
+    <div class="ctpp-modal-panel">
+      <button class="ctpp-modal-close" id="ctppModalClose"
+              aria-label="Close">&times;</button>
+
+      <div id="ctppModalContent"></div>
+    </div>
+
+  </div>
+</section>
+<!-- =============== END POPULAR PRODUCTS =============== -->
+
+
+
+<script>
+
+/* ==========================================
+   CRAFT TECH BD - POPULAR PRODUCTS
+   Dynamic JSON Product System
+========================================== */
+
+(() => {
+  "use strict";
+
+  const grid = document.getElementById("ctppProductGrid");
+  const moreBtn = document.getElementById("ctppMoreBtn");
+  const sortSelect = document.getElementById("ctppSortSelect");
+  const modal = document.getElementById("ctppModal");
+  const modalClose = document.getElementById("ctppModalClose");
+  const modalContent = document.getElementById("ctppModalContent");
+  const status = document.getElementById("ctppStatus");
+
+  if (!grid || !moreBtn || !modal) return;
+
+  const PER_PAGE = 4;
+
+  let products = [];
+  let showAll = false;
+  let activeCategory = "all";
+
+  const money = value =>
+    "৳" + Number(value || 0).toLocaleString("en-US");
+
+  // HTML নিরাপদ রাখার জন্য
+  const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  // Product filtering
+  function getFilteredProducts() {
+    let result = products.filter(product =>
+      activeCategory === "all" ||
+      product.category === activeCategory
+    );
+
+    const sort = sortSelect?.value || "default";
+
+    if (sort === "low") {
+      result.sort((a, b) => Number(a.price) - Number(b.price));
+    }
+
+    if (sort === "high") {
+      result.sort((a, b) => Number(b.price) - Number(a.price));
+    }
+
+    if (sort === "name") {
+      result.sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+    }
+
+    return result;
+  }
+
+  // Product card template
+  function createCard(product, index) {
+    const discount = Number(product.discount) || 0;
+    const outOfStock = Number(product.stock) <= 0;
+
+    return `
+      <article class="ctpp-card"
+        style="animation-delay:${(index % 4) * 80}ms">
+
+        <div class="ctpp-image-wrap">
+
+          <img
+            class="ctpp-image"
+            src="${escapeHTML(product.image)}"
+            alt="${escapeHTML(product.name)}"
+            loading="lazy"
+          >
+
+          ${discount > 0 ? `
+            <span class="ctpp-badge">
+              -${discount}%
+            </span>
+          ` : ""}
+
+        </div>
+
+        <div class="ctpp-card-info">
+
+          <p class="ctpp-category">
+            ${escapeHTML(product.category)}
+          </p>
+
+          <h3 class="ctpp-name">
+            ${escapeHTML(product.name)}
+          </h3>
+
+          <div class="ctpp-price-row">
+
+            <span class="ctpp-price">
+              ${money(product.price)}
+            </span>
+
+            ${Number(product.oldPrice) > Number(product.price) ? `
+              <span class="ctpp-old-price">
+                ${money(product.oldPrice)}
+              </span>
+            ` : ""}
+
+          </div>
+
+          <div class="ctpp-actions">
+
+            <button
+              type="button"
+              class="ctpp-action ctpp-view"
+              data-ctpp-view="${escapeHTML(product.id)}">
+              <i class="fa-regular fa-eye"></i>
+              View
+            </button>
+
+            <a
+              class="ctpp-action ctpp-buy ${outOfStock ? "disabled" : ""}"
+              href="${escapeHTML(product.link)}"
+              ${outOfStock ? 'aria-disabled="true" tabindex="-1"' : ""}>
+              <i class="fa-solid fa-cart-shopping"></i>
+              ${outOfStock ? "Out of Stock" : "Buy Now"}
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+    `;
+  }
+
+  // Render products
+  function renderProducts() {
+    const filtered = getFilteredProducts();
+
+    const visible = showAll
+      ? filtered
+      : filtered.slice(0, PER_PAGE);
+
+    grid.innerHTML = visible.length
+      ? visible.map(createCard).join("")
+      : `<p class="ctpp-message">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>`;
+
+    moreBtn.hidden = filtered.length <= PER_PAGE;
+
+    moreBtn.innerHTML = showAll
+      ? 'See Less <span>↑</span>'
+      : 'See More <span>↓</span>';
+
+    status.textContent =
+      `${visible.length} টি প্রোডাক্ট দেখানো হচ্ছে।`;
+  }
+
+  // See More / See Less
+  moreBtn.addEventListener("click", () => {
+    showAll = !showAll;
+
+    renderProducts();
+
+    if (!showAll) {
+      document.getElementById("products").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+
+  // Category filter
+  document.querySelectorAll(".ctpp-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".ctpp-filter").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      activeCategory = button.dataset.filter;
+
+      showAll = false;
+
+      renderProducts();
+    });
+  });
+
+  // Sorting
+  if (sortSelect) {
+    sortSelect.addEventListener("change", () => {
+      showAll = false;
+      renderProducts();
+    });
+  }
+
+  // Open modal
+  function openModal(id) {
+    const product = products.find(
+      item => String(item.id) === String(id)
+    );
+
+    if (!product) return;
+
+    const outOfStock = Number(product.stock) <= 0;
+
+    modalContent.innerHTML = `
+      <div class="ctpp-modal-product">
+
+        <img
+          src="${escapeHTML(product.image)}"
+          alt="${escapeHTML(product.name)}"
+        >
+
+        <div>
+
+          <p class="ctpp-category">
+            ${escapeHTML(product.category)}
+          </p>
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <div class="ctpp-modal-price">
+            ${money(product.price)}
+          </div>
+
+          <p class="ctpp-modal-description">
+            ${escapeHTML(product.shortDescription)}
+          </p>
+
+          <p>
+            ${outOfStock
+              ? "স্টক শেষ"
+              : `স্টকে আছে: ${escapeHTML(product.stock)} টি`
+            }
+          </p>
+
+          ${!outOfStock ? `
+            <a
+              class="ctpp-modal-buy"
+              href="${escapeHTML(product.link)}">
+              Buy Now
+            </a>
+          ` : ""}
+
+        </div>
+
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    modalClose.focus();
+  }
+
+  // Close modal
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  modalClose.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (
+      event.key === "Escape" &&
+      modal.classList.contains("is-open")
+    ) {
+      closeModal();
+    }
+  });
+
+  // View button event delegation
+  grid.addEventListener("click", event => {
+    const button = event.target.closest("[data-ctpp-view]");
+
+    if (!button) return;
+
+    openModal(button.dataset.ctppView);
+  });
+
+  // Load JSON
+  fetch("product.json", { cache: "no-store" })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("product.json ফাইল পাওয়া যায়নি।");
+      }
+
+      return response.json();
+    })
+    .then(data => {
+      if (!data || !Array.isArray(data.products)) {
+        throw new Error("JSON ফরম্যাট সঠিক নয়।");
+      }
+
+      products = data.products.filter(product =>
+        product.enabled !== false
+      );
+
+      if (!products.length) {
+        throw new Error("কোনো সক্রিয় প্রোডাক্ট পাওয়া যায়নি।");
+      }
+
+      renderProducts();
+    })
+    .catch(error => {
+      grid.innerHTML = `
+        <p class="ctpp-message">
+          প্রোডাক্ট লোড করা যায়নি।<br>
+          ${escapeHTML(error.message)}
+          <br><br>
+          Live Server দিয়ে ওয়েবসাইট চালু করে দেখুন।
+        </p>
+      `;
+
+      moreBtn.hidden = true;
+
+      console.error("Popular Product Error:", error);
+    });
+
+})();
+
+</script>
+
+</body>
+</html>

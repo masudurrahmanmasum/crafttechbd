@@ -1396,3 +1396,362 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
     // Product Details-এর ভেতরে বাটন যোগ করবে
     targetContainer.appendChild(button);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   CRAFT TECH BD - POPULAR PRODUCTS
+   Dynamic JSON Product System
+========================================== */
+
+(() => {
+  "use strict";
+
+  const grid = document.getElementById("ctppProductGrid");
+  const moreBtn = document.getElementById("ctppMoreBtn");
+  const sortSelect = document.getElementById("ctppSortSelect");
+  const modal = document.getElementById("ctppModal");
+  const modalClose = document.getElementById("ctppModalClose");
+  const modalContent = document.getElementById("ctppModalContent");
+  const status = document.getElementById("ctppStatus");
+
+  if (!grid || !moreBtn || !modal) return;
+
+  const PER_PAGE = 4;
+
+  let products = [];
+  let showAll = false;
+  let activeCategory = "all";
+
+  const money = value =>
+    "৳" + Number(value || 0).toLocaleString("en-US");
+
+  // HTML নিরাপদ রাখার জন্য
+  const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  // Product filtering
+  function getFilteredProducts() {
+    let result = products.filter(product =>
+      activeCategory === "all" ||
+      product.category === activeCategory
+    );
+
+    const sort = sortSelect?.value || "default";
+
+    if (sort === "low") {
+      result.sort((a, b) => Number(a.price) - Number(b.price));
+    }
+
+    if (sort === "high") {
+      result.sort((a, b) => Number(b.price) - Number(a.price));
+    }
+
+    if (sort === "name") {
+      result.sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+    }
+
+    return result;
+  }
+
+  // Product card template
+  function createCard(product, index) {
+    const discount = Number(product.discount) || 0;
+    const outOfStock = Number(product.stock) <= 0;
+
+    return `
+      <article class="ctpp-card"
+        style="animation-delay:${(index % 4) * 80}ms">
+
+        <div class="ctpp-image-wrap">
+
+          <img
+            class="ctpp-image"
+            src="${escapeHTML(product.image)}"
+            alt="${escapeHTML(product.name)}"
+            loading="lazy"
+          >
+
+          ${discount > 0 ? `
+            <span class="ctpp-badge">
+              -${discount}%
+            </span>
+          ` : ""}
+
+        </div>
+
+        <div class="ctpp-card-info">
+
+          <p class="ctpp-category">
+            ${escapeHTML(product.category)}
+          </p>
+
+          <h3 class="ctpp-name">
+            ${escapeHTML(product.name)}
+          </h3>
+
+          <div class="ctpp-price-row">
+
+            <span class="ctpp-price">
+              ${money(product.price)}
+            </span>
+
+            ${Number(product.oldPrice) > Number(product.price) ? `
+              <span class="ctpp-old-price">
+                ${money(product.oldPrice)}
+              </span>
+            ` : ""}
+
+          </div>
+
+          <div class="ctpp-actions">
+
+            <button
+              type="button"
+              class="ctpp-action ctpp-view"
+              data-ctpp-view="${escapeHTML(product.id)}">
+              <i class="fa-regular fa-eye"></i>
+              View
+            </button>
+
+            <a
+              class="ctpp-action ctpp-buy ${outOfStock ? "disabled" : ""}"
+              href="${escapeHTML(product.link)}"
+              ${outOfStock ? 'aria-disabled="true" tabindex="-1"' : ""}>
+              <i class="fa-solid fa-cart-shopping"></i>
+              ${outOfStock ? "Out of Stock" : "Buy Now"}
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+    `;
+  }
+
+  // Render products
+  function renderProducts() {
+    const filtered = getFilteredProducts();
+
+    const visible = showAll
+      ? filtered
+      : filtered.slice(0, PER_PAGE);
+
+    grid.innerHTML = visible.length
+      ? visible.map(createCard).join("")
+      : `<p class="ctpp-message">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>`;
+
+    moreBtn.hidden = filtered.length <= PER_PAGE;
+
+    moreBtn.innerHTML = showAll
+      ? 'See Less <span>↑</span>'
+      : 'See More <span>↓</span>';
+
+    status.textContent =
+      `${visible.length} টি প্রোডাক্ট দেখানো হচ্ছে।`;
+  }
+
+  // See More / See Less
+  moreBtn.addEventListener("click", () => {
+    showAll = !showAll;
+
+    renderProducts();
+
+    if (!showAll) {
+      document.getElementById("products").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+
+  // Category filter
+  document.querySelectorAll(".ctpp-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".ctpp-filter").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      activeCategory = button.dataset.filter;
+
+      showAll = false;
+
+      renderProducts();
+    });
+  });
+
+  // Sorting
+  if (sortSelect) {
+    sortSelect.addEventListener("change", () => {
+      showAll = false;
+      renderProducts();
+    });
+  }
+
+  // Open modal
+  function openModal(id) {
+    const product = products.find(
+      item => String(item.id) === String(id)
+    );
+
+    if (!product) return;
+
+    const outOfStock = Number(product.stock) <= 0;
+
+    modalContent.innerHTML = `
+      <div class="ctpp-modal-product">
+
+        <img
+          src="${escapeHTML(product.image)}"
+          alt="${escapeHTML(product.name)}"
+        >
+
+        <div>
+
+          <p class="ctpp-category">
+            ${escapeHTML(product.category)}
+          </p>
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <div class="ctpp-modal-price">
+            ${money(product.price)}
+          </div>
+
+          <p class="ctpp-modal-description">
+            ${escapeHTML(product.shortDescription)}
+          </p>
+
+          <p>
+            ${outOfStock
+              ? "স্টক শেষ"
+              : `স্টকে আছে: ${escapeHTML(product.stock)} টি`
+            }
+          </p>
+
+          ${!outOfStock ? `
+            <a
+              class="ctpp-modal-buy"
+              href="${escapeHTML(product.link)}">
+              Buy Now
+            </a>
+          ` : ""}
+
+        </div>
+
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    modalClose.focus();
+  }
+
+  // Close modal
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  modalClose.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (
+      event.key === "Escape" &&
+      modal.classList.contains("is-open")
+    ) {
+      closeModal();
+    }
+  });
+
+  // View button event delegation
+  grid.addEventListener("click", event => {
+    const button = event.target.closest("[data-ctpp-view]");
+
+    if (!button) return;
+
+    openModal(button.dataset.ctppView);
+  });
+
+  // Load JSON
+  fetch("product.json", { cache: "no-store" })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("product.json ফাইল পাওয়া যায়নি।");
+      }
+
+      return response.json();
+    })
+    .then(data => {
+      if (!data || !Array.isArray(data.products)) {
+        throw new Error("JSON ফরম্যাট সঠিক নয়।");
+      }
+
+      products = data.products.filter(product =>
+        product.enabled !== false
+      );
+
+      if (!products.length) {
+        throw new Error("কোনো সক্রিয় প্রোডাক্ট পাওয়া যায়নি।");
+      }
+
+      renderProducts();
+    })
+    .catch(error => {
+      grid.innerHTML = `
+        <p class="ctpp-message">
+          প্রোডাক্ট লোড করা যায়নি।<br>
+          ${escapeHTML(error.message)}
+          <br><br>
+          Live Server দিয়ে ওয়েবসাইট চালু করে দেখুন।
+        </p>
+      `;
+
+      moreBtn.hidden = true;
+
+      console.error("Popular Product Error:", error);
+    });
+
+})();
+
+

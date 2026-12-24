@@ -1,0 +1,109 @@
+
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Premium Casual T-Shirt",
+      "category": "fashion",
+      "price": 899,
+      "oldPrice": 1499,
+      "discount": 40,
+      "image": "./image/productimg/product1.jpg",
+      "shortDescription": "প্রিমিয়াম কোয়ালিটির কটন ফেব্রিক দিয়ে তৈরি স্টাইলিশ টি-শার্ট। প্রতিদিন ব্যবহারের জন্য আরামদায়ক।",
+      "link": "products/product1.html",
+      "enabled": true,
+      "stock": 12
+    },
+    {
+      "id": 2,
+      "name": "Smart Watch Pro",
+      "category": "electronics",
+      "price": 1999,
+      "oldPrice": 2499,
+      "discount": 20,
+      "image": "/image/productimg/product2.jpg",
+      "shortDescription": "আধুনিক ডিজাইনের স্মার্ট ওয়াচ। দৈনন্দিন ব্যবহার ও ফিটনেস ট্র্যাকিংয়ের জন্য উপযুক্ত।",
+      "link": "products/product2.html",
+      "enabled": true,
+      "stock": 8
+    },
+    {
+      "id": 3,
+      "name": "Classic Sneakers",
+      "category": "shoes",
+      "price": 2999,
+      "oldPrice": 3499,
+      "discount": 14,
+      "image": "/image/productimg/product3.jpg",
+      "shortDescription": "স্টাইলিশ ও আরামদায়ক স্নিকার্স। ক্যাজুয়াল ব্যবহারের জন্য চমৎকার।",
+      "link": "products/product3.html",
+      "enabled": true,
+      "stock": 15
+    },
+    {
+      "id": 4,
+      "name": "Leather Backpack",
+      "category": "accessories",
+      "price": 1899,
+      "oldPrice": 2299,
+      "discount": 17,
+      "image": "/image/productimg/product4.jpg",
+      "shortDescription": "প্রিমিয়াম লুকের টেকসই ব্যাকপ্যাক। ভ্রমণ ও দৈনন্দিন ব্যবহারের জন্য উপযোগী।",
+      "link": "products/product4.html",
+      "enabled": true,
+      "stock": 10
+    },
+    {
+      "id": 5,
+      "name": "Wireless Headphones",
+      "category": "electronics",
+      "price": 2499,
+      "oldPrice": 2999,
+      "discount": 17,
+      "image": "image/products/product5.jpg",
+      "shortDescription": "ক্লিয়ার সাউন্ড ও আরামদায়ক ডিজাইনের ওয়্যারলেস হেডফোন।",
+      "link": "products/product5.html",
+      "enabled": true,
+      "stock": 9
+    },
+    {
+      "id": 6,
+      "name": "Denim Jacket",
+      "category": "fashion",
+      "price": 2199,
+      "oldPrice": 2799,
+      "discount": 21,
+      "image": "image/products/product6.jpg",
+      "shortDescription": "প্রিমিয়াম ডেনিম ফেব্রিকের ফ্যাশনেবল জ্যাকেট।",
+      "link": "products/product6.html",
+      "enabled": true,
+      "stock": 7
+    },
+    {
+      "id": 7,
+      "name": "Running Shoes",
+      "category": "shoes",
+      "price": 3499,
+      "oldPrice": 3999,
+      "discount": 12,
+      "image": "image/products/product7.jpg",
+      "shortDescription": "হালকা ও আরামদায়ক রানিং শু। নিয়মিত হাঁটা ও দৌড়ানোর জন্য উপযুক্ত।",
+      "link": "products/product7.html",
+      "enabled": true,
+      "stock": 11
+    },
+    {
+      "id": 8,
+      "name": "Premium Sunglasses",
+      "category": "accessories",
+      "price": 1299,
+      "oldPrice": 1699,
+      "discount": 24,
+      "image": "image/products/product8.jpg",
+      "shortDescription": "আকর্ষণীয় ডিজাইনের প্রিমিয়াম সানগ্লাস।",
+      "link": "products/product8.html",
+      "enabled": true,
+      "stock": 6
+    }
+  ]
+}
