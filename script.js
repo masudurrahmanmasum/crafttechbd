@@ -682,106 +682,7 @@ if (flashBtn && extraProducts) {
   });
 }
 
-/* =====================================================
-   FIZZY BUTTON ANIMATION
-===================================================== */
 
-const fizzyButtons = document.querySelectorAll(".fizzyBtn");
-
-const fizzyColors = [
-  "#6c4df6",
-  "#5034d4",
-  "#8c76ff",
-  "#ff6b6b",
-  "#ff8a8a",
-  "#9b8aff",
-  "#c4baff",
-  "#6f5cff",
-];
-
-fizzyButtons.forEach((button) => {
-  const box = button.querySelector(".fizzy-particles");
-
-  if (!box) return;
-
-  let hover = false;
-
-  let interval = null;
-
-  function particle() {
-    if (!hover) return;
-
-    const p = document.createElement("i");
-
-    const angle = Math.random() * Math.PI * 2;
-
-    const start = 15 + Math.random() * 20;
-
-    const end = 80 + Math.random() * 120;
-
-    const duration = 0.8 + Math.random() * 1.2;
-
-    const color = fizzyColors[Math.floor(Math.random() * fizzyColors.length)];
-
-    const size = 3 + Math.random() * 7;
-
-    p.className = "fizzy-particle";
-
-    p.style.cssText = `
-
-                --sx:${Math.cos(angle) * start}px;
-
-                --sy:${Math.sin(angle) * start}px;
-
-                --ex:${Math.cos(angle) * end}px;
-
-                --ey:${Math.sin(angle) * end}px;
-
-                --d:${duration}s;
-
-                width:${size}px;
-
-                height:${size}px;
-
-                background:${color};
-
-                color:${color};
-
-            `;
-
-    box.appendChild(p);
-
-    setTimeout(() => p.remove(), duration * 1000 + 100);
-  }
-
-  function start() {
-    if (interval) return;
-
-    for (let i = 0; i < 8; i++) {
-      setTimeout(particle, i * 40);
-    }
-
-    interval = setInterval(particle, 30);
-  }
-
-  function stop() {
-    clearInterval(interval);
-
-    interval = null;
-  }
-
-  button.addEventListener("mouseenter", () => {
-    hover = true;
-
-    start();
-  });
-
-  button.addEventListener("mouseleave", () => {
-    hover = false;
-
-    stop();
-  });
-});
 
 /* =====================================================
    ESCAPE KEY
@@ -1755,3 +1656,108 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
 })();
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ==============================
+// SMOOTH TYPEWRITER UPDATE
+// ==============================
+
+const updateMessages = [
+    "🎉 আসসালামুআলাইকুম Craft Tech BD-তে স্বাগতম।",
+
+    "🔥 আমাদের সকল পণ্যে থাকছে আকর্ষণীয় অফার!",
+
+    "🚚 নরসিংদী সদর এলাকায় থাকছে ফ্রি ডেলিভারি সুবিধা।",
+
+    "🎉 নতুন ফ্যাশন কালেকশন এখন পাওয়া যাচ্ছে!",
+
+    "💳 আপনার পছন্দের পণ্যটি অর্ডার করুন ঘরে বসেই।",
+
+    "🎉 Craft Tech BD-এর সাথে থাকুন, নতুন আপডেট পান।"
+];
+
+const updateElement = document.getElementById("animatedUpdateText");
+
+let messageIndex = 0;
+let characterIndex = 0;
+let isDeleting = false;
+
+const typingSpeed = 55;
+const deletingSpeed = 25;
+const pauseAfterTyping = 1800;
+const pauseAfterDeleting = 400;
+
+function typeWriter() {
+
+    const currentMessage = updateMessages[messageIndex];
+
+    if (!isDeleting) {
+
+        // Show one character at a time
+
+        updateElement.textContent =
+            currentMessage.substring(0, characterIndex + 1);
+
+        characterIndex++;
+
+        if (characterIndex === currentMessage.length) {
+
+            isDeleting = true;
+
+            setTimeout(typeWriter, pauseAfterTyping);
+            return;
+        }
+
+        setTimeout(typeWriter, typingSpeed);
+
+    } else {
+
+        // Delete characters smoothly
+
+        updateElement.textContent =
+            currentMessage.substring(0, characterIndex - 1);
+
+        characterIndex--;
+
+        if (characterIndex === 0) {
+
+            isDeleting = false;
+
+            messageIndex =
+                (messageIndex + 1) % updateMessages.length;
+
+            setTimeout(typeWriter, pauseAfterDeleting);
+            return;
+        }
+
+        setTimeout(typeWriter, deletingSpeed);
+    }
+}
+
+// Start Animation
+
+typeWriter();
