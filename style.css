@@ -1657,7 +1657,7 @@ body.dark #ctChatBody {
 
   max-width: 550px;
 
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .fizzy-btn {
@@ -5471,10 +5471,17 @@ body.dark .ctpp-modal-close {
       min-height: 38px;
       display: flex;
       justify-content: center;
+      margin-top: -5px;
     }
 
     .typing-cursor {
         height: 17px;
+    }
+
+
+
+    .hero-tag{
+      display: none;
     }
 }
 
