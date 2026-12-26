@@ -2,7 +2,6 @@
    CRAFT TECH BD - COMPLETE SCRIPT
 ===================================================== */
 
-
 /* =====================================================
    DOM ELEMENTS
 ===================================================== */
@@ -514,8 +513,6 @@ if (sortSelect) {
   });
 }
 
-
-
 /* =====================================================
    MOBILE MENU
 ===================================================== */
@@ -599,34 +596,80 @@ window.addEventListener("scroll", () => {
 
 /* =====================================================
    FLASH SALE COUNTDOWN
+   Control Flash Sale Using Only Date
 ===================================================== */
 
-const saleEndTime = new Date().getTime() + 2 * 24 * 60 * 60 * 1000;
+// =====================================
+// SET FLASH SALE END DATE HERE
+// =====================================
+
+const saleEndDate = "2026-12-29";
+
+// =====================================
+// COUNTDOWN SYSTEM
+// =====================================
+
+const countdownWrapper = document.getElementById("saleCountdownWrapper");
+
+const countdownElement = document.getElementById("saleCountdown");
+
+const endedMessage = document.getElementById("saleEndedMessage");
+
+const daysElement = document.getElementById("sale-days");
+const hoursElement = document.getElementById("sale-hours");
+const minutesElement = document.getElementById("sale-minutes");
+const secondsElement = document.getElementById("sale-seconds");
+
+let saleTimer;
+
+// =====================================
+// SET END TIME (BANGLADESH LOCAL TIME)
+// =====================================
+
+const [year, month, day] = saleEndDate.split("-").map(Number);
+
+// Offer will continue until 11:59:59 PM
+const saleEndTime = new Date(year, month - 1, day, 23, 59, 59, 999).getTime();
+
+// =====================================
+// SHOW OFFER ENDED MESSAGE
+// =====================================
+
+function showSaleEnded() {
+  clearInterval(saleTimer);
+
+  if (countdownElement) {
+    countdownElement.style.display = "none";
+  }
+
+  const title = countdownWrapper?.querySelector(".countdown-title");
+
+  if (title) {
+    title.style.display = "none";
+  }
+
+  if (endedMessage) {
+    endedMessage.style.display = "flex";
+  }
+}
+
+// =====================================
+// UPDATE COUNTDOWN
+// =====================================
 
 function updateSaleTimer() {
-  const now = new Date().getTime();
+  const now = Date.now();
 
   const distance = saleEndTime - now;
 
-  const daysElement = document.getElementById("sale-days");
-
-  const hoursElement = document.getElementById("sale-hours");
-
-  const minutesElement = document.getElementById("sale-minutes");
-
-  const secondsElement = document.getElementById("sale-seconds");
+  // Check if offer has ended
 
   if (distance <= 0) {
-    if (daysElement) daysElement.textContent = "00";
-
-    if (hoursElement) hoursElement.textContent = "00";
-
-    if (minutesElement) minutesElement.textContent = "00";
-
-    if (secondsElement) secondsElement.textContent = "00";
-
+    showSaleEnded();
     return;
   }
+
+  // Calculate Time
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
 
@@ -637,6 +680,8 @@ function updateSaleTimer() {
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
 
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  // Display Countdown
 
   if (daysElement) daysElement.textContent = String(days).padStart(2, "0");
 
@@ -649,9 +694,19 @@ function updateSaleTimer() {
     secondsElement.textContent = String(seconds).padStart(2, "0");
 }
 
-updateSaleTimer();
+// =====================================
+// INITIALIZE COUNTDOWN
+// =====================================
 
-setInterval(updateSaleTimer, 1000);
+if (countdownWrapper && countdownElement && endedMessage) {
+  if (Date.now() >= saleEndTime) {
+    showSaleEnded();
+  } else {
+    updateSaleTimer();
+
+    saleTimer = setInterval(updateSaleTimer, 1000);
+  }
+}
 
 /* =====================================================
    VIEW ALL FLASH SALE
@@ -681,8 +736,6 @@ if (flashBtn && extraProducts) {
     }, 300);
   });
 }
-
-
 
 /* =====================================================
    ESCAPE KEY
@@ -1154,25 +1207,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-
-
-
-
-
-
-
-
-
-
 function addQuickViewWhatsAppButton(product, targetContainer) {
-    if (!product || !targetContainer) return;
+  if (!product || !targetContainer) return;
 
-    // CSS একবারই যোগ হবে
-    if (!document.getElementById("quickViewWhatsAppStyle")) {
-        const style = document.createElement("style");
-        style.id = "quickViewWhatsAppStyle";
+  // CSS একবারই যোগ হবে
+  if (!document.getElementById("quickViewWhatsAppStyle")) {
+    const style = document.createElement("style");
+    style.id = "quickViewWhatsAppStyle";
 
-        style.textContent = `
+    style.textContent = `
             .quick-view-wa-btn {
                 display: flex;
                 align-items: center;
@@ -1263,27 +1306,26 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
             }
         `;
 
-        document.head.appendChild(style);
-    }
+    document.head.appendChild(style);
+  }
 
-    // একই Popup-এ পুরোনো বাটন থাকলে সরাবে
-    targetContainer.querySelector(".quick-view-wa-btn")?.remove();
+  // একই Popup-এ পুরোনো বাটন থাকলে সরাবে
+  targetContainer.querySelector(".quick-view-wa-btn")?.remove();
 
-    const whatsappNumber = "8801XXXXXXXXX"; // নিজের WhatsApp নম্বর বসাও
+  const whatsappNumber = "8801XXXXXXXXX"; // নিজের WhatsApp নম্বর বসাও
 
-    const message =
-        `আমি এই প্রোডাক্টটি সম্পর্কে জানতে চাই:\n` +
-        `প্রোডাক্ট: ${product.name}\n` +
-        `দাম: ${product.price} টাকা`;
+  const message =
+    `আমি এই প্রোডাক্টটি সম্পর্কে জানতে চাই:\n` +
+    `প্রোডাক্ট: ${product.name}\n` +
+    `দাম: ${product.price} টাকা`;
 
-    const button = document.createElement("a");
-    button.className = "quick-view-wa-btn";
-    button.href =
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-    button.target = "_blank";
-    button.rel = "noopener noreferrer";
+  const button = document.createElement("a");
+  button.className = "quick-view-wa-btn";
+  button.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  button.target = "_blank";
+  button.rel = "noopener noreferrer";
 
-    button.innerHTML = `
+  button.innerHTML = `
         <span class="quick-view-wa-icon">
             <i class="fab fa-whatsapp"></i>
         </span>
@@ -1294,31 +1336,9 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
         <span class="quick-view-wa-arrow">↗</span>
     `;
 
-    // Product Details-এর ভেতরে বাটন যোগ করবে
-    targetContainer.appendChild(button);
+  // Product Details-এর ভেতরে বাটন যোগ করবে
+  targetContainer.appendChild(button);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ==========================================
    CRAFT TECH BD - POPULAR PRODUCTS
@@ -1344,24 +1364,27 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
   let showAll = false;
   let activeCategory = "all";
 
-  const money = value =>
-    "৳" + Number(value || 0).toLocaleString("en-US");
+  const money = (value) => "৳" + Number(value || 0).toLocaleString("en-US");
 
   // HTML নিরাপদ রাখার জন্য
-  const escapeHTML = value =>
-    String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
+  const escapeHTML = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char],
+    );
 
   // Product filtering
   function getFilteredProducts() {
-    let result = products.filter(product =>
-      activeCategory === "all" ||
-      product.category === activeCategory
+    let result = products.filter(
+      (product) =>
+        activeCategory === "all" || product.category === activeCategory,
     );
 
     const sort = sortSelect?.value || "default";
@@ -1375,9 +1398,7 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
     }
 
     if (sort === "name") {
-      result.sort((a, b) =>
-        a.name.localeCompare(b.name)
-      );
+      result.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     return result;
@@ -1401,11 +1422,15 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
             loading="lazy"
           >
 
-          ${discount > 0 ? `
+          ${
+            discount > 0
+              ? `
             <span class="ctpp-badge">
               -${discount}%
             </span>
-          ` : ""}
+          `
+              : ""
+          }
 
         </div>
 
@@ -1425,11 +1450,15 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
               ${money(product.price)}
             </span>
 
-            ${Number(product.oldPrice) > Number(product.price) ? `
+            ${
+              Number(product.oldPrice) > Number(product.price)
+                ? `
               <span class="ctpp-old-price">
                 ${money(product.oldPrice)}
               </span>
-            ` : ""}
+            `
+                : ""
+            }
 
           </div>
 
@@ -1463,9 +1492,7 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
   function renderProducts() {
     const filtered = getFilteredProducts();
 
-    const visible = showAll
-      ? filtered
-      : filtered.slice(0, PER_PAGE);
+    const visible = showAll ? filtered : filtered.slice(0, PER_PAGE);
 
     grid.innerHTML = visible.length
       ? visible.map(createCard).join("")
@@ -1474,11 +1501,10 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
     moreBtn.hidden = filtered.length <= PER_PAGE;
 
     moreBtn.innerHTML = showAll
-      ? 'See Less <span>↑</span>'
-      : 'See More <span>↓</span>';
+      ? "See Less <span>↑</span>"
+      : "See More <span>↓</span>";
 
-    status.textContent =
-      `${visible.length} টি প্রোডাক্ট দেখানো হচ্ছে।`;
+    status.textContent = `${visible.length} টি প্রোডাক্ট দেখানো হচ্ছে।`;
   }
 
   // See More / See Less
@@ -1490,15 +1516,15 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
     if (!showAll) {
       document.getElementById("products").scrollIntoView({
         behavior: "smooth",
-        block: "start"
+        block: "start",
       });
     }
   });
 
   // Category filter
-  document.querySelectorAll(".ctpp-filter").forEach(button => {
+  document.querySelectorAll(".ctpp-filter").forEach((button) => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".ctpp-filter").forEach(btn => {
+      document.querySelectorAll(".ctpp-filter").forEach((btn) => {
         btn.classList.remove("active");
       });
 
@@ -1522,9 +1548,7 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
 
   // Open modal
   function openModal(id) {
-    const product = products.find(
-      item => String(item.id) === String(id)
-    );
+    const product = products.find((item) => String(item.id) === String(id));
 
     if (!product) return;
 
@@ -1555,19 +1579,24 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
           </p>
 
           <p>
-            ${outOfStock
-              ? "স্টক শেষ"
-              : `স্টকে আছে: ${escapeHTML(product.stock)} টি`
+            ${
+              outOfStock
+                ? "স্টক শেষ"
+                : `স্টকে আছে: ${escapeHTML(product.stock)} টি`
             }
           </p>
 
-          ${!outOfStock ? `
+          ${
+            !outOfStock
+              ? `
             <a
               class="ctpp-modal-buy"
               href="${escapeHTML(product.link)}">
               Buy Now
             </a>
-          ` : ""}
+          `
+              : ""
+          }
 
         </div>
 
@@ -1590,23 +1619,20 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
 
   modalClose.addEventListener("click", closeModal);
 
-  modal.addEventListener("click", event => {
+  modal.addEventListener("click", (event) => {
     if (event.target === modal) {
       closeModal();
     }
   });
 
-  document.addEventListener("keydown", event => {
-    if (
-      event.key === "Escape" &&
-      modal.classList.contains("is-open")
-    ) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
       closeModal();
     }
   });
 
   // View button event delegation
-  grid.addEventListener("click", event => {
+  grid.addEventListener("click", (event) => {
     const button = event.target.closest("[data-ctpp-view]");
 
     if (!button) return;
@@ -1616,21 +1642,19 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
 
   // Load JSON
   fetch("product.json", { cache: "no-store" })
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error("product.json ফাইল পাওয়া যায়নি।");
       }
 
       return response.json();
     })
-    .then(data => {
+    .then((data) => {
       if (!data || !Array.isArray(data.products)) {
         throw new Error("JSON ফরম্যাট সঠিক নয়।");
       }
 
-      products = data.products.filter(product =>
-        product.enabled !== false
-      );
+      products = data.products.filter((product) => product.enabled !== false);
 
       if (!products.length) {
         throw new Error("কোনো সক্রিয় প্রোডাক্ট পাওয়া যায়নি।");
@@ -1638,7 +1662,7 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
 
       renderProducts();
     })
-    .catch(error => {
+    .catch((error) => {
       grid.innerHTML = `
         <p class="ctpp-message">
           প্রোডাক্ট লোড করা যায়নি।<br>
@@ -1652,52 +1676,24 @@ function addQuickViewWhatsAppButton(product, targetContainer) {
 
       console.error("Popular Product Error:", error);
     });
-
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // ==============================
 // SMOOTH TYPEWRITER UPDATE
 // ==============================
 
 const updateMessages = [
-    "🎉 আসসালামুআলাইকুম Craft Tech BD-তে স্বাগতম।",
+  "🎉 আসসালামুআলাইকুম Craft Tech BD-তে স্বাগতম।",
 
-    "🔥 আমাদের সকল পণ্যে থাকছে আকর্ষণীয় অফার!",
+  "🔥 আমাদের সকল পণ্যে থাকছে আকর্ষণীয় অফার!",
 
-    "🚚 নরসিংদী সদর এলাকায় থাকছে ফ্রি ডেলিভারি সুবিধা।",
+  "🚚 নরসিংদী সদর এলাকায় থাকছে ফ্রি ডেলিভারি সুবিধা।",
 
-    "🎉 নতুন ফ্যাশন কালেকশন এখন পাওয়া যাচ্ছে!",
+  "🎉 নতুন ফ্যাশন কালেকশন এখন পাওয়া যাচ্ছে!",
 
-    "💳 আপনার পছন্দের পণ্যটি অর্ডার করুন ঘরে বসেই।",
+  "💳 আপনার পছন্দের পণ্যটি অর্ডার করুন ঘরে বসেই।",
 
-    "🎉 Craft Tech BD-এর সাথে থাকুন, নতুন আপডেট পান।"
+  "🎉 Craft Tech BD-এর সাথে থাকুন, নতুন আপডেট পান।",
 ];
 
 const updateElement = document.getElementById("animatedUpdateText");
@@ -1712,50 +1708,41 @@ const pauseAfterTyping = 1800;
 const pauseAfterDeleting = 400;
 
 function typeWriter() {
+  const currentMessage = updateMessages[messageIndex];
 
-    const currentMessage = updateMessages[messageIndex];
+  if (!isDeleting) {
+    // Show one character at a time
 
-    if (!isDeleting) {
+    updateElement.textContent = currentMessage.substring(0, characterIndex + 1);
 
-        // Show one character at a time
+    characterIndex++;
 
-        updateElement.textContent =
-            currentMessage.substring(0, characterIndex + 1);
+    if (characterIndex === currentMessage.length) {
+      isDeleting = true;
 
-        characterIndex++;
-
-        if (characterIndex === currentMessage.length) {
-
-            isDeleting = true;
-
-            setTimeout(typeWriter, pauseAfterTyping);
-            return;
-        }
-
-        setTimeout(typeWriter, typingSpeed);
-
-    } else {
-
-        // Delete characters smoothly
-
-        updateElement.textContent =
-            currentMessage.substring(0, characterIndex - 1);
-
-        characterIndex--;
-
-        if (characterIndex === 0) {
-
-            isDeleting = false;
-
-            messageIndex =
-                (messageIndex + 1) % updateMessages.length;
-
-            setTimeout(typeWriter, pauseAfterDeleting);
-            return;
-        }
-
-        setTimeout(typeWriter, deletingSpeed);
+      setTimeout(typeWriter, pauseAfterTyping);
+      return;
     }
+
+    setTimeout(typeWriter, typingSpeed);
+  } else {
+    // Delete characters smoothly
+
+    updateElement.textContent = currentMessage.substring(0, characterIndex - 1);
+
+    characterIndex--;
+
+    if (characterIndex === 0) {
+      isDeleting = false;
+
+      messageIndex = (messageIndex + 1) % updateMessages.length;
+
+      setTimeout(typeWriter, pauseAfterDeleting);
+      return;
+    }
+
+    setTimeout(typeWriter, deletingSpeed);
+  }
 }
 
 // Start Animation

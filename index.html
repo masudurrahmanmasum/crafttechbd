@@ -28,7 +28,7 @@
   </head>
 
   <body>
-    <!-- ================= HEADER ================= -->
+    <!-- ========================================================= HEADER ================================================================ -->
 
     <header class="header" id="header">
       <div class="container nav-container">
@@ -92,7 +92,7 @@
       </div>
     </div>
 
-    <!-- ================= HERO ================= -->
+    <!-- ================================================================== HERO ====================================================================== -->
 
     <section class="hero section hero_dark" id="home">
       <div class="container hero-container">
@@ -109,24 +109,10 @@
             প্রিমিয়াম সব কালেকশন দেখতে স্ক্রল করুন
           </p>
 
-<div class="animated-update">
-    <span id="animatedUpdateText"></span>
-    <span class="typing-cursor"></span>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+          <div class="animated-update">
+            <span id="animatedUpdateText"></span>
+            <span class="typing-cursor"></span>
+          </div>
         </div>
 
         <div class="hero-image reveal">
@@ -148,7 +134,7 @@
       </div>
     </section>
 
-    <!-- ================= marquee notice ================= -->
+    <!-- ================================================================ marquee notice ========================================================= -->
     <div class="marquee-wrapper">
       <div class="marquee-track">
         <!-- FIRST -->
@@ -212,14 +198,7 @@
     </div>
     <!-- ================= marquee notice ================= -->
 
-
-
-
-
-
-
-
-    <!-- ================= FLASH SALE ================= -->
+    <!-- =========================================================================== FLASH SALE ============================================================= -->
     <section class="flash-sale">
       <!-- Decorative background elements -->
       <span class="sale-shape sale-shape-1"></span>
@@ -240,11 +219,12 @@
             <p>সীমিত সময়ের জন্য নির্বাচিত পণ্যে পাচ্ছেন দারুণ সব ডিসকাউন্ট।</p>
           </div>
 
-          <!-- Countdown -->
-          <div class="sale-countdown-wrapper">
+          <!-- FLASH SALE COUNTDOWN -->
+
+          <div class="sale-countdown-wrapper" id="saleCountdownWrapper">
             <div class="countdown-title">অফার শেষ হতে বাকি</div>
 
-            <div class="countdown">
+            <div class="countdown" id="saleCountdown">
               <div class="time-box">
                 <span id="sale-days">00</span>
                 <small>দিন</small>
@@ -271,72 +251,50 @@
                 <small>সেকেন্ড</small>
               </div>
             </div>
+
+            <!-- Offer Ended Message -->
+
+            <div
+              class="sale-ended-message"
+              id="saleEndedMessage"
+              style="display: none"
+            >
+              <i class="fas fa-check-circle"></i>
+              অফার শেষ!
+            </div>
           </div>
         </div>
 
-  <!-- product grid section -->
+        <!-- product grid section -->
 
+        <section class="po-section" id="todayOffers">
+          <div class="po-grid" id="poProductGrid">
+            <p class="po-loading">প্রোডাক্ট লোড হচ্ছে...</p>
+          </div>
 
+          <button class="po-more-btn" id="poMoreBtn" type="button">
+            আজকের অফার দেখুন <span>→</span>
+          </button>
 
+          <p class="po-status" id="poStatus" role="status"></p>
+        </section>
 
-  <section class="po-section" id="todayOffers">
+        <!-- Quick View Popup -->
+        <div class="po-modal" id="poQuickModal" aria-hidden="true">
+          <div class="po-modal-backdrop" data-po-close></div>
 
-    <div class="po-grid" id="poProductGrid">
-      <p class="po-loading">প্রোডাক্ট লোড হচ্ছে...</p>
-    </div>
+          <div class="po-modal-panel" role="dialog" aria-modal="true">
+            <button class="po-modal-close" type="button" data-po-close>
+              ×
+            </button>
 
-    <button class="po-more-btn" id="poMoreBtn" type="button">
-      আজকের অফার দেখুন <span>→</span>
-    </button>
-
-    <p class="po-status" id="poStatus" role="status"></p>
-
-  </section>
-
-  <!-- Quick View Popup -->
-  <div class="po-modal" id="poQuickModal" aria-hidden="true">
-
-    <div class="po-modal-backdrop" data-po-close></div>
-
-    <div class="po-modal-panel" role="dialog" aria-modal="true">
-
-      <button class="po-modal-close" type="button" data-po-close>
-        ×
-      </button>
-
-      <div id="poModalContent"></div>
-
-    </div>
-
-  </div>
-
-
-
-
-
-
-
-
-
-
-  </div>
-  </section>
+            <div id="poModalContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= FLASH SALE ================= -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <!-- ================= FEATURES ================= -->
 
@@ -376,7 +334,7 @@
       </div>
     </section>
 
-    <!-- ================= PRODUCTS ================= -->
+    <!-- ================================================================= PRODUCTS ============================================================= -->
 
     <section class="products section" id="products">
       <div class="container">
@@ -387,80 +345,55 @@
           </div>
         </div>
 
+        <!-- =============== POPULAR PRODUCTS =============== -->
+        <section class="products ctpp-section" id="products">
+          <div class="ctpp-filter-buttons">
+            <button class="ctpp-filter active" data-filter="all">সব</button>
+            <button class="ctpp-filter" data-filter="electronics">
+              ইলেকট্রোনিক্স
+            </button>
+            <button class="ctpp-filter" data-filter="fashion">ফ্যাশন</button>
+            <button class="ctpp-filter" data-filter="shoes">জুতা</button>
+            <button class="ctpp-filter" data-filter="accessories">
+              এক্সেসরিজ
+            </button>
+          </div>
 
-<!-- =============== POPULAR PRODUCTS =============== -->
-<section class="products ctpp-section" id="products">
+          <div id="ctppProductGrid" class="ctpp-grid">
+            <p class="ctpp-message">পণ্য লোড হচ্ছে...</p>
+          </div>
 
-    <div class="ctpp-filter-buttons">
-      <button class="ctpp-filter active" data-filter="all">সব</button>
-      <button class="ctpp-filter" data-filter="electronics">ইলেকট্রোনিক্স</button>
-      <button class="ctpp-filter" data-filter="fashion">ফ্যাশন</button>
-      <button class="ctpp-filter" data-filter="shoes">জুতা</button>
-      <button class="ctpp-filter" data-filter="accessories">এক্সেসরিজ</button>
-    </div>
+          <div class="ctpp-more-wrap">
+            <button id="ctppMoreBtn" class="ctpp-more-btn" hidden>
+              See More <span>↓</span>
+            </button>
+          </div>
 
-    <div id="ctppProductGrid" class="ctpp-grid">
-      <p class="ctpp-message">পণ্য লোড হচ্ছে...</p>
-    </div>
+          <p id="ctppStatus" class="ctpp-status" aria-live="polite"></p>
 
-    <div class="ctpp-more-wrap">
-      <button id="ctppMoreBtn" class="ctpp-more-btn" hidden>
-        See More <span>↓</span>
-      </button>
-    </div>
+          <!-- Product View Modal -->
+          <div
+            class="ctpp-modal"
+            id="ctppModal"
+            aria-hidden="true"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Product details"
+          >
+            <div class="ctpp-modal-panel">
+              <button
+                class="ctpp-modal-close"
+                id="ctppModalClose"
+                aria-label="Close"
+              >
+                &times;
+              </button>
 
-    <p id="ctppStatus" class="ctpp-status" aria-live="polite"></p>
-
-
-  <!-- Product View Modal -->
-  <div class="ctpp-modal" id="ctppModal"
-       aria-hidden="true" role="dialog"
-       aria-modal="true" aria-label="Product details">
-
-    <div class="ctpp-modal-panel">
-      <button class="ctpp-modal-close" id="ctppModalClose"
-              aria-label="Close">&times;</button>
-
-      <div id="ctppModalContent"></div>
-    </div>
-
-  </div>
-</section>
-<!-- =============== END POPULAR PRODUCTS =============== -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+              <div id="ctppModalContent"></div>
+            </div>
+          </div>
+        </section>
+        <!-- =============== END POPULAR PRODUCTS =============== -->
 
         <div class="product-grid" id="productGrid">
           <!-- Products generated by JavaScript -->
@@ -600,184 +533,122 @@
       </div>
     </section>
 
-
-<!-- =========================
+    <!-- =========================
      CRAFT TECH BD CHATBOT
 ========================= -->
 
-<div class="ct-chatbot">
-
-    <!-- Chat Head -->
-    <button class="ct-chat-head" id="ctChatHead" aria-label="Open chat">
-
+    <div class="ct-chatbot">
+      <!-- Chat Head -->
+      <button class="ct-chat-head" id="ctChatHead" aria-label="Open chat">
         <span class="ct-head-ring"></span>
 
         <div class="ct-bot-avatar">
-            <span>🤖</span>
+          <span>🤖</span>
         </div>
 
         <!-- Notification -->
         <span class="ct-chat-notification" id="ctNotification">1</span>
+      </button>
 
-    </button>
-
-
-    <!-- Chat Window -->
-    <div class="ct-chat-window" id="ctChatWindow">
-
+      <!-- Chat Window -->
+      <div class="ct-chat-window" id="ctChatWindow">
         <!-- Header -->
         <div class="ct-chat-header">
+          <div class="ct-header-left">
+            <div class="ct-header-avatar">
+              🤖
 
-            <div class="ct-header-left">
-
-                <div class="ct-header-avatar">
-                    🤖
-
-                    <span class="ct-online-dot"></span>
-                </div>
-
-                <div class="ct-header-info">
-                    <h3>Craft Tech BD</h3>
-                    <span>
-                        <i></i>
-                        Online
-                    </span>
-                </div>
-
+              <span class="ct-online-dot"></span>
             </div>
 
-            <div class="ct-header-actions">
-
-                <button id="ctResetChat" title="Reset chat">
-                    ↻
-                </button>
-
-                <button id="ctCloseChat" title="Close">
-                    ×
-                </button>
-
+            <div class="ct-header-info">
+              <h3>Craft Tech BD</h3>
+              <span>
+                <i></i>
+                Online
+              </span>
             </div>
+          </div>
 
+          <div class="ct-header-actions">
+            <button id="ctResetChat" title="Reset chat">↻</button>
+
+            <button id="ctCloseChat" title="Close">×</button>
+          </div>
         </div>
-
 
         <!-- Chat Body -->
         <div class="ct-chat-body" id="ctChatBody">
+          <!-- Welcome Message -->
+          <div class="ct-message ct-bot-message">
+            <div class="ct-message-avatar">🤖</div>
 
-            <!-- Welcome Message -->
-            <div class="ct-message ct-bot-message">
+            <div class="ct-message-content">
+              <div class="ct-message-bubble">
+                <p>আসসালামু আলাইকুম! 👋</p>
 
-                <div class="ct-message-avatar">
-                    🤖
-                </div>
+                <p>
+                  <strong>Craft Tech BD</strong>-এ আপনাকে স্বাগতম। কিভাবে
+                  সাহায্য করতে পারি?
+                </p>
+              </div>
 
-                <div class="ct-message-content">
-
-                    <div class="ct-message-bubble">
-                        <p>
-                            আসসালামু আলাইকুম! 👋
-                        </p>
-
-                        <p>
-                            <strong>Craft Tech BD</strong>-এ আপনাকে স্বাগতম।
-                            কিভাবে সাহায্য করতে পারি?
-                        </p>
-                    </div>
-
-                    <span class="ct-message-time">
-                        Just now
-                    </span>
-
-                </div>
-
+              <span class="ct-message-time"> Just now </span>
             </div>
+          </div>
 
+          <!-- Quick Question Title -->
+          <div class="ct-question-title">
+            <span>💡</span>
+            আপনার প্রশ্ন নির্বাচন করুন
+          </div>
 
-            <!-- Quick Question Title -->
-            <div class="ct-question-title">
-                <span>💡</span>
-                আপনার প্রশ্ন নির্বাচন করুন
+          <!-- Quick Questions -->
+          <div class="ct-quick-questions" id="ctQuickQuestions">
+            <button data-question="product">
+              🛍️ আপনারা কী কী পণ্য বিক্রি করেন?
+            </button>
+
+            <button data-question="price">💰 পণ্যের দাম কিভাবে দেখবো?</button>
+
+            <button data-question="delivery">🚚 ডেলিভারি চার্জ কত?</button>
+
+            <button data-question="cod">💵 Cash on Delivery আছে?</button>
+
+            <button data-question="order">🛒 কিভাবে অর্ডার করবো?</button>
+
+            <button data-question="return">🔄 Return / Exchange আছে?</button>
+
+            <button data-question="payment">
+              💳 কোন কোন Payment নেওয়া হয়?
+            </button>
+
+            <button data-question="contact">
+              📞 আপনাদের সাথে কিভাবে যোগাযোগ করবো?
+            </button>
+          </div>
+
+          <!-- Typing -->
+          <div
+            class="ct-message ct-bot-message ct-typing-message"
+            id="ctTypingMessage"
+          >
+            <div class="ct-message-avatar">🤖</div>
+
+            <div class="ct-typing-bubble">
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
-
-
-            <!-- Quick Questions -->
-            <div class="ct-quick-questions" id="ctQuickQuestions">
-
-                <button data-question="product">
-                    🛍️ আপনারা কী কী পণ্য বিক্রি করেন?
-                </button>
-
-                <button data-question="price">
-                    💰 পণ্যের দাম কিভাবে দেখবো?
-                </button>
-
-                <button data-question="delivery">
-                    🚚 ডেলিভারি চার্জ কত?
-                </button>
-
-                <button data-question="cod">
-                    💵 Cash on Delivery আছে?
-                </button>
-
-                <button data-question="order">
-                    🛒 কিভাবে অর্ডার করবো?
-                </button>
-
-                <button data-question="return">
-                    🔄 Return / Exchange আছে?
-                </button>
-
-                <button data-question="payment">
-                    💳 কোন কোন Payment নেওয়া হয়?
-                </button>
-
-                <button data-question="contact">
-                    📞 আপনাদের সাথে কিভাবে যোগাযোগ করবো?
-                </button>
-
-            </div>
-
-
-            <!-- Typing -->
-            <div class="ct-message ct-bot-message ct-typing-message"
-                 id="ctTypingMessage">
-
-                <div class="ct-message-avatar">
-                    🤖
-                </div>
-
-                <div class="ct-typing-bubble">
-
-                    <span></span>
-                    <span></span>
-                    <span></span>
-
-                </div>
-
-            </div>
-
+          </div>
         </div>
-
 
         <!-- Footer -->
         <div class="ct-chat-footer">
-
-            <div class="ct-footer-note">
-                💜 Craft Tech BD Assistant
-            </div>
-
+          <div class="ct-footer-note">💜 Craft Tech BD Assistant</div>
         </div>
-
+      </div>
     </div>
-
-</div>
-
-
-
-
-
-
-
 
     <!-- ================= FOOTER ================= -->
 
@@ -787,7 +658,8 @@
           <a href="#home" class="logo"> Craft<span>Tech BD</span> </a>
 
           <p>
-            “আধুনিক, মানসম্মত ও সাশ্রয়ী মূল্যের পণ্যের জন্য আপনার বিশ্বস্ত ঠিকানা।”
+            “আধুনিক, মানসম্মত ও সাশ্রয়ী মূল্যের পণ্যের জন্য আপনার বিশ্বস্ত
+            ঠিকানা।”
           </p>
 
           <div class="social-links">
@@ -848,7 +720,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 ShopNest. All Rights Reserved.</p>
+        <p>© 2026. All Rights Reserved. Developed By <a href="https://www.facebook.com/masum251" style="color: #ff6b35;">Masudur Rahman Masum</a></p>
       </div>
     </footer>
 
