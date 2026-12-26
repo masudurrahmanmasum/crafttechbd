@@ -1745,6 +1745,89 @@ function typeWriter() {
   }
 }
 
-// Start Animation
 
-typeWriter();
+
+
+
+
+
+
+/* =====================================
+   REPEATABLE ABOUT STATS COUNT UP
+===================================== */
+
+const counters = document.querySelectorAll(".count-up");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        const counter = entry.target;
+
+        if (entry.isIntersecting) {
+
+            const target = Number(counter.dataset.target);
+            const suffix = counter.dataset.suffix || "";
+            const decimals = Number(counter.dataset.decimals || 0);
+
+            const duration = 1200;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+
+                const progress = Math.min(
+                    (currentTime - startTime) / duration,
+                    1
+                );
+
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+                const currentValue = target * easedProgress;
+
+                counter.textContent =
+                    currentValue.toLocaleString("bn-BD", {
+                        minimumFractionDigits: decimals,
+                        maximumFractionDigits: decimals
+                    }) + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent =
+                        target.toLocaleString("bn-BD", {
+                            minimumFractionDigits: decimals,
+                            maximumFractionDigits: decimals
+                        }) + suffix;
+                }
+            }
+
+            // Reset counter before animation
+            counter.textContent = (0).toLocaleString("bn-BD", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+
+            requestAnimationFrame(updateCounter);
+
+        } else {
+
+            // Reset when section leaves viewport
+            const decimals = Number(counter.dataset.decimals || 0);
+
+            counter.textContent = (0).toLocaleString("bn-BD", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.5
+});
+
+// Observe all counters
+counters.forEach(counter => {
+    observer.observe(counter);
+});
